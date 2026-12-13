@@ -1,0 +1,17 @@
+import { Link } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import * as Dialog from '@radix-ui/react-dialog';
+import { ArrowUpRight, Phone, Wrench, Menu, X, ArrowRight } from 'lucide-react';
+
+export const shopName = 'Torque Auto Care';
+export function CallShop({ className = '', children = 'Call the shop' }: { className?: string; children?: React.ReactNode }) {
+  return <Dialog.Root><Dialog.Trigger className={`call-button ${className}`}><Phone size={16} />{children}<ArrowUpRight size={17} /></Dialog.Trigger><Dialog.Portal><Dialog.Overlay className="dialog-overlay" /><Dialog.Content className="call-dialog"><Dialog.Close className="dialog-close" aria-label="Close phone details"><X size={22} /></Dialog.Close><span className="eyebrow">LET’S TALK CARS</span><Dialog.Title>Give us a call.</Dialog.Title><Dialog.Description>The shop’s phone number is coming soon. Check back here for direct contact details.</Dialog.Description><Dialog.Close className="button-primary">Got it <ArrowRight size={17} /></Dialog.Close></Dialog.Content></Dialog.Portal></Dialog.Root>;
+}
+export function SiteHeader() {
+ const [open,setOpen] = useState(false);
+ const [ready,setReady] = useState(false);
+ useEffect(()=>setReady(true),[]);
+ return <header className="site-header"><Link to="/" className="brand" aria-label="Torque Auto Care home"><span className="brand-icon"><Wrench size={25} strokeWidth={2.5}/></span><span><strong>TORQUE<span className="brand-dot">.</span></strong><small>AUTO CARE</small></span></Link><nav aria-label="Main navigation" className="desktop-nav"><Link to="/" activeOptions={{exact:true}}>Home</Link><Link to="/services">Our services</Link><Link to="/about">About us</Link><Link to="/contact">Contact</Link></nav><div className="header-actions"><CallShop /><button className="menu-button" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} onClick={()=>setOpen(!open)} data-testid={ready?'navigation-ready':undefined}>{open?<X/>:<Menu/>}</button></div>{open&&<nav aria-label="Mobile navigation" className="mobile-nav"><Link to="/" onClick={()=>setOpen(false)}>Home</Link><Link to="/services" onClick={()=>setOpen(false)}>Our services</Link><Link to="/about" onClick={()=>setOpen(false)}>About us</Link><Link to="/contact" onClick={()=>setOpen(false)}>Contact</Link></nav>}</header>;
+}
+export function SiteFooter(){return <footer className="site-footer"><div className="footer-top"><Link to="/" className="brand"><span className="brand-icon"><Wrench size={24}/></span><span><strong>TORQUE<span className="brand-dot">.</span></strong><small>AUTO CARE</small></span></Link><p>Good people. Great service.<br/>A better road ahead.</p><div><Link to="/services">Our services <ArrowUpRight size={14}/></Link><Link to="/about">About us <ArrowUpRight size={14}/></Link><Link to="/contact">Get in touch <ArrowUpRight size={14}/></Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Torque Auto Care. All rights reserved.</span><span>Built on trust. Driven by care.</span></div></footer>}
+export function ContactBanner(){return <section className="contact-banner"><div><span className="eyebrow">HERE WHEN YOU NEED US</span><h2>Let’s get you back<br/>on the road.</h2><p>Got a strange noise, a warning light, or just a question?<br className="desktop-break"/> Start with a conversation. We’ll take it from there.</p></div><CallShop className="call-dark">Let’s talk about your car</CallShop></section>}

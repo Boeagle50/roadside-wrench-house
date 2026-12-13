@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the shared site header, footer, and reusable call control in src/components/site.tsx to keep all public pages consistent.
+- Keep service, about, and contact content in their own TanStack file routes so each page can be linked and indexed independently.
+- Store media as Lovable asset pointers and use their URL fields so raw photography stays out of the repository.
+- Keep call controls in an honest unavailable state until the owner supplies a real phone number; never invent contact information.
