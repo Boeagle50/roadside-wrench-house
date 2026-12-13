@@ -82,14 +82,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Torque Auto Care" },
-      { name: "description", content: "Honest auto repair. Done right. Explore full-service care for your car." },
-      { name: "author", content: "Torque Auto Care" },
-      { property: "og:title", content: "Torque Auto Care" },
-      { property: "og:description", content: "Honest auto repair. Done right." },
+      { title: "The GoTo Mechanic’s" },
+      { name: "description", content: "The GoTo Mechanic’s, owned by Darnel Wright. Brakes, oil changes, tune-ups, motors, body, and more. Call 316-223-6590." },
+      { name: "author", content: "The GoTo Mechanic’s" },
+      { property: "og:title", content: "The GoTo Mechanic’s" },
+      { property: "og:description", content: "We Get It Done Right The First Time. Call Darnel Wright at 316-223-6590." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {

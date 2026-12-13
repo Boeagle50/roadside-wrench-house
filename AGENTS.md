@@ -33,4 +33,5 @@ use the editor.
 - Keep the shared site header, footer, and reusable call control in src/components/site.tsx to keep all public pages consistent.
 - Keep service, about, and contact content in their own TanStack file routes so each page can be linked and indexed independently.
 - Store media as Lovable asset pointers and use their URL fields so raw photography stays out of the repository.
-- Keep call controls in an honest unavailable state until the owner supplies a real phone number; never invent contact information.
+- Keep owner-supplied business details and services in src/lib/shop.ts so public contact links and service lists stay consistent; never invent contact information.
+- Use the shared CallShop control for phone actions so every page connects to the owner-supplied phone number.
